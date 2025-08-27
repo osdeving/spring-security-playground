@@ -1,0 +1,33 @@
+server.port: 8089
+
+logging:
+  level:
+    org.springframework.security: TRACE
+    org.springframework.security.web: TRACE
+    org.springframework.security.oauth2: TRACE
+    org.springframework.security.config: TRACE
+    org.springframework.security.authentication: TRACE
+    org.springframework.security.authorization: TRACE
+    org.springframework.security.core: TRACE
+    org.springframework.security.crypto: TRACE
+    org.springframework.security.provisioning: TRACE
+    org.springframework.security.saml2: TRACE
+    org.springframework.security.cas: TRACE
+    org.springframework.security.ldap: TRACE
+    org.springframework.security.rsocket: TRACE
+    org.springframework.security.messaging: TRACE
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://192.168.15.2:18080/realms/dev
+      client:
+        provider:
+          kc:
+            token-uri: http://192.168.15.2:18080/realms/dev/protocol/openid-connect/token
+
+
+  cache:
+    type: caffeine

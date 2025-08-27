@@ -1,0 +1,24 @@
+@auth_host = 192.168.15.2:18080
+@api_host = localhost:8089
+@realm = dev
+@basic = YXBpLWNhbGxlcjpucnVMTEliYVNLNUJYZ09PN0pCclNycVAyNWlFNkRiTg==
+
+@sub=a9507c5d-e8c7-4448-99c2-31336e8fde8c
+
+### Obter token (client_credentials + scope=admin)
+# @name getToken
+POST http://{{auth_host}}/realms/{{realm}}/protocol/openid-connect/token
+Authorization: Basic {{basic}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&scope=admin
+
+### Chamar sua API usando o token da resposta acima
+# @name apiPing
+GET http://{{api_host}}/api/admin/ping
+Authorization: Bearer {{getToken.response.body.$.access_token}}
+
+### Chamar sua API usando o token da resposta acima
+# @name apiUsers
+GET http://{{api_host}}/users/{{sub}}
+Authorization: Bearer {{getToken.response.body.$.access_token}}
