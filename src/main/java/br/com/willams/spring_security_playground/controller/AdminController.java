@@ -5,6 +5,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
 @RestController
 public class AdminController {
@@ -15,8 +16,7 @@ public class AdminController {
 
     @GetMapping("/users/{userId}")
     @PreAuthorize("#userId == #jwt.sub")
-    public String list(@PathVariable String userId,
-            @org.springframework.security.core.annotation.AuthenticationPrincipal Jwt jwt) {
+    public String list(@PathVariable String userId, @AuthenticationPrincipal Jwt jwt) {
         return "ok for user " + userId;
     }
 
